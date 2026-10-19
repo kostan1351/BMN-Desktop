@@ -13,8 +13,11 @@ namespace XMLParser
 
     public record Track
     {
+        public int trackID;
         public int pdgCode;
+        public string name;
         public int parentID;
+        public float energy;
         public Point[] points;
     }
 
@@ -36,7 +39,7 @@ namespace XMLParser
             XmlDocument data = new XmlDocument();
             data.Load(filePath);
 
-            XmlElement? xDataChain = data.DocumentElement;
+            XmlElement xDataChain = data.DocumentElement;
             if (xDataChain != null)
             {
                 int nEvents = int.Parse(xDataChain.Attributes.GetNamedItem("nEvents").Value, CultureInfo.InvariantCulture);
@@ -55,18 +58,25 @@ namespace XMLParser
                     //Debug.Log($"Event {eventID}, tracks: {nTracks}");
 
 
-
+                    int iTrack = 0;
                     foreach (XmlNode xTrack in xEvent.ChildNodes)
                     {
                         int trackID = int.Parse(xTrack.Attributes.GetNamedItem("id").Value, CultureInfo.InvariantCulture);
                         int nPoints = int.Parse(xTrack.Attributes.GetNamedItem("nPoints").Value, CultureInfo.InvariantCulture);
                         int parentID = int.Parse(xTrack.Attributes.GetNamedItem("parentID").Value, CultureInfo.InvariantCulture);
                         int PDGcode = int.Parse(xTrack.Attributes.GetNamedItem("PDGcode").Value, CultureInfo.InvariantCulture);
+                        float energy = Convert.ToSingle(xTrack.Attributes.GetNamedItem("energy").Value, CultureInfo.InvariantCulture);
+                        string name = xTrack.Attributes.GetNamedItem("name").Value;
 
-                        dataChain.events[eventID].tracks[trackID] = new Track();
-                        dataChain.events[eventID].tracks[trackID].points = new Point[nPoints];
-                        dataChain.events[eventID].tracks[trackID].parentID = parentID;
-                        dataChain.events[eventID].tracks[trackID].pdgCode = PDGcode;
+                        dataChain.events[eventID].tracks[iTrack] = new Track();
+                        dataChain.events[eventID].tracks[iTrack].trackID = trackID;
+                        dataChain.events[eventID].tracks[iTrack].points = new Point[nPoints];
+                        dataChain.events[eventID].tracks[iTrack].parentID = parentID;
+                        dataChain.events[eventID].tracks[iTrack].pdgCode = PDGcode;
+                        dataChain.events[eventID].tracks[iTrack].energy = energy;
+                        dataChain.events[eventID].tracks[iTrack].name = name;
+                        
+                        
 
                         //Debug.Log($"Track {trackID}, points: {nPoints}, PDGcode: {PDGcode}");
 
@@ -79,13 +89,15 @@ namespace XMLParser
                             float z = Convert.ToSingle(xPoint.Attributes.GetNamedItem("z").Value, CultureInfo.InvariantCulture);
                             float t = Convert.ToSingle(xPoint.Attributes.GetNamedItem("t").Value, CultureInfo.InvariantCulture);
 
-                            dataChain.events[eventID].tracks[trackID].points[pointID] = new Point();
-                            dataChain.events[eventID].tracks[trackID].points[pointID].x = x;
-                            dataChain.events[eventID].tracks[trackID].points[pointID].y = y;
-                            dataChain.events[eventID].tracks[trackID].points[pointID].z = z;
-                            dataChain.events[eventID].tracks[trackID].points[pointID].t = t;
+                            dataChain.events[eventID].tracks[iTrack].points[pointID] = new Point();
+                            dataChain.events[eventID].tracks[iTrack].points[pointID].x = x;
+                            dataChain.events[eventID].tracks[iTrack].points[pointID].y = y;
+                            dataChain.events[eventID].tracks[iTrack].points[pointID].z = z;
+                            dataChain.events[eventID].tracks[iTrack].points[pointID].t = t;
 
                         }
+
+                        iTrack++;
                     }
 
                 }
