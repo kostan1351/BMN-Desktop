@@ -1,0 +1,6 @@
+Mac OS X 15.5.0
+Apple M4
+Apple M4
+Metal
+Unity 6000.2.11f1
+Resolution 1600x1000
