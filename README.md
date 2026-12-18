@@ -1,44 +1,44 @@
 # BM@N Desktop
 
-BM@N Desktop — проект на Unity для просмотра 3D-модели экспериментальной установки BM@N.
+BM@N Desktop is a Unity project for viewing a 3D model of the BM@N experimental setup.
 
-## Требования
+## Requirements
 
 - [Git](https://git-scm.com/)
 - [Unity Hub](https://unity.com/download)
 - Unity `6000.2.11f1`
 
-## Установка
+## Installation
 
-Склонируйте репозиторий:
+Clone the repository:
 
 ```bash
 git clone https://github.com/kostan1351/BMN-Desktop.git
 cd BMN-Desktop
 ```
 
-Добавьте папку проекта в Unity Hub и откройте её с помощью Unity `6000.2.11f1`. При первом запуске Unity автоматически импортирует файлы и установит необходимые пакеты.
+Add the project folder to Unity Hub and open it with Unity `6000.2.11f1`. On first launch, Unity will automatically import the files and install the required packages.
 
-## Запуск
+## Running
 
-Откройте сцену `Assets/Scenes/0-MainScence.unity` и нажмите кнопку **Play** в верхней части редактора Unity.
+Open the scene `Assets/Scenes/0-MainScence.unity` and press the **Play** button at the top of the Unity editor.
 
-## Окружение
+## Environment
 
-Базовое окружение для просмотра установки — технический зал `InstallationRoom` в сцене `2-SampleScene`. Он сохранён в `Assets/Prefabs/InstallationRoom.prefab`: стены, пол, потолочные панели и свет можно менять отдельно от модели установки.
+The base environment for viewing the setup is the technical hall `InstallationRoom` in the scene `2-SampleScene`. It is saved as `Assets/Prefabs/InstallationRoom.prefab`: the walls, floor, ceiling panels, and lighting can be modified independently of the setup model.
 
-В зале есть фактуры пола и стен, разметка, табличка BM@N и декоративный вход. Текстуры находятся в `Assets/Textures`, отражения сохранены заранее.
+The hall includes floor and wall textures, markings, a BM@N sign, and a decorative entrance. Textures are located in `Assets/Textures`, and reflections are pre-baked.
 
-В PC-профиле дальность динамических теней ограничена 300 единицами, качество мягких теней — Low. [Замеры до и после оптимизации](Docs/Performance/2026-10-20/README.md) содержат результаты, условия теста и исходные данные.
+In the PC profile, the dynamic shadow distance is limited to 300 units, and the soft shadow quality is set to Low. [Before/after optimization measurements](Docs/Performance/2026-10-20/README.md) contain the results, test conditions, and source data.
 
-## Обновление проекта
+## Updating the Project
 
-Чтобы скачать последние изменения:
+To download the latest changes:
 
 ```bash
 git pull origin main
 ```
 
-## Готовая сборка
+## Prebuilt Versions
 
-Готовые версии проекта находятся на [странице Releases](https://github.com/kostan1351/BMN-Desktop/releases).
+Prebuilt versions of the project are available on the [Releases page](https://github.com/kostan1351/BMN-Desktop/releases).
