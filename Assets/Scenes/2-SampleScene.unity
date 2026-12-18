@@ -119,6 +119,33 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
+--- !u!1 &13956482 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 100000, guid: 8dc41c87ebf74c5d9396138417c60db3, type: 3}
+  m_PrefabInstance: {fileID: 2100000000}
+  m_PrefabAsset: {fileID: 0}
+--- !u!64 &13956484
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 13956482}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: 0}
 --- !u!1 &134474100
 GameObject:
   m_ObjectHideFlags: 0
@@ -1090,7 +1117,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1137712134}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.17669043, y: 0.81951688, z: -0.42657272, w: 0.33942346}
+  m_LocalRotation: {x: 0.17669043, y: 0.8195169, z: -0.4265727, w: 0.33942345}
   m_LocalPosition: {x: -500, y: 600, z: 325}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -1412,11 +1439,25 @@ PrefabInstance:
   m_Modification:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
-    m_Modifications: []
+    m_Modifications:
+    - target: {fileID: 4247143131996344057, guid: 8dc41c87ebf74c5d9396138417c60db3, type: 3}
+      propertyPath: m_fontColor32.rgba
+      value: 4294307296
+      objectReference: {fileID: 0}
+    - target: {fileID: 4247143131996344057, guid: 8dc41c87ebf74c5d9396138417c60db3, type: 3}
+      propertyPath: m_TextStyleHashCode
+      value: -1183493901
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 100000, guid: 8dc41c87ebf74c5d9396138417c60db3, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 13956484}
+    - targetCorrespondingSourceObject: {fileID: 8112198160345110931, guid: 8dc41c87ebf74c5d9396138417c60db3, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 0}
   m_SourcePrefab: {fileID: 100100000, guid: 8dc41c87ebf74c5d9396138417c60db3, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
@@ -1429,3 +1470,4 @@ SceneRoots:
   - {fileID: 1137712137}
   - {fileID: 1910439089}
   - {fileID: 271223895}
+  - {fileID: 2100000000}
